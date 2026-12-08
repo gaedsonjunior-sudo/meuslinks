@@ -7,6 +7,9 @@
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#F4F6F7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#172D4D" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
@@ -36,6 +39,8 @@
       --glow-1: rgb(255 159 28 / .16);
       --glow-2: rgb(34 64 107 / .10);
       --r-lg: 22px;
+      --dev-good: #4ADE80;
+      --dev-bad: #FF8A7A;
     }
 
     /* MODO ESCURO — azul marinho profundo · marfim suave · ouro antigo */
@@ -56,6 +61,8 @@
         --shadow: 0 10px 28px rgb(4 10 24 / .45);
         --glow-1: rgb(88 56 160 / .42);      /* roxo escuro, só como brilho ambiente */
         --glow-2: rgb(181 138 69 / .14);
+        --dev-good: #15803D;
+        --dev-bad: #C0392B;
       }
     }
 
@@ -86,12 +93,12 @@
     .hero { padding: calc(28px + env(safe-area-inset-top, 0px)) 20px 8px; }
     .brand { display: flex; align-items: center; gap: 14px; }
     .logo {
-      width: 52px; height: 52px; border-radius: 16px; font-size: 24px; display: grid; place-items: center;
+      width: 58px; height: 58px; object-fit: cover; border-radius: 16px; font-size: 24px; display: grid; place-items: center;
       background: var(--acc); color: var(--on-acc);
       box-shadow: 0 8px 20px rgb(var(--acc-rgb) / .35);
     }
     .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-    h1 { font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+    h1 { font-size: 46px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
     .today { margin-top: 18px; font-size: 14px; color: var(--muted); }
 
     .content { padding: 20px 20px calc(36px + env(safe-area-inset-bottom, 0px)); }
@@ -126,6 +133,16 @@
     .card:hover .go { transform: translate(2px, -2px); }
     .card h3 { font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
     .sub { margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--on-sec-muted); }
+
+    /* CARD LARGO - PERDAS */
+    .card.wide { grid-column: 1 / -1; min-height: 0; }
+    .perdas-top { display: flex; align-items: flex-start; gap: 14px; }
+    .perdas-top .chip { margin-bottom: 0; }
+    .perdas-dev { margin-top: 16px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; }
+    .perdas-dev .value { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+    .perdas-dev .value.good { color: var(--dev-good); }
+    .perdas-dev .value.bad { color: var(--dev-bad); }
+    .perdas-dev .period { font-size: 13px; color: var(--on-sec-muted); }
 
     /* GALERIA */
     .tile {
@@ -196,6 +213,8 @@
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
     <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 13-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-6"/><path d="M13 17V7"/><path d="M18 17v-9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.5V11c0 4.6 3 7.7 7 9.5 4-1.8 7-4.9 7-9.5V5.5Z"/><path d="M9 14v-3"/><path d="M12 14V9.5"/><path d="M15 14v-1.8"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/></symbol>
   </defs>
@@ -205,11 +224,8 @@
 
   <header class="hero">
     <div class="brand rise">
-      <div class="logo" aria-hidden="true"><svg class="i"><use href="#i-grid"/></svg></div>
-      <div>
-        <div class="eyebrow">Central de links</div>
-        <h1>GPP - 39</h1>
-      </div>
+      <img class="logo" src="favicon.png" alt="" aria-hidden="true">
+      <h1>GPP 39</h1>
     </div>
     <p class="today rise" style="--d:60ms" id="today"></p>
   </header>
@@ -240,11 +256,26 @@
           <span class="sub">Verificar Regra 1/3</span>
           <span class="sr-only">(abre em nova aba)</span>
         </a>
-        <a class="card rise" style="--d:250ms" href="https://litigios.pinheiros.workers.dev/" target="_blank" rel="noopener noreferrer">
-          <div class="chip" aria-hidden="true"><svg class="i"><use href="#i-gavel"/></svg></div>
+        <a class="card rise" style="--d:250ms" href="https://gaedsonjunior-sudo.github.io/inventarios/" target="_blank" rel="noopener noreferrer">
+          <div class="chip" aria-hidden="true"><svg class="i"><use href="#i-chart"/></svg></div>
           <svg class="i go" aria-hidden="true"><use href="#i-up"/></svg>
-          <h3>Litígios</h3>
-          <span class="sub">Gestão de Chamados</span>
+          <h3>Inventários</h3>
+          <span class="sub">Resultados de inventários</span>
+          <span class="sr-only">(abre em nova aba)</span>
+        </a>
+        <a class="card wide rise" style="--d:300ms" id="perdas-card" href="#" target="_blank" rel="noopener noreferrer">
+          <div class="perdas-top">
+            <div class="chip" aria-hidden="true"><svg class="i"><use href="#i-shield"/></svg></div>
+            <div>
+              <h3>Acompanhamento de Perdas - Ourinhos</h3>
+              <span class="sub">Desvio na regional</span>
+            </div>
+          </div>
+          <svg class="i go" aria-hidden="true"><use href="#i-up"/></svg>
+          <div class="perdas-dev">
+            <span class="value good" id="perdas-value">-R$ 8.424,07 | -0,83pp</span>
+            <span class="period" id="perdas-period">01 a 07/12/2026</span>
+          </div>
           <span class="sr-only">(abre em nova aba)</span>
         </a>
       </div>
@@ -284,6 +315,48 @@
 </div>
 
 <script>
+  /* ============================================================
+     PERDAS - preencha os 3 valores abaixo uma unica vez:
+     sistemaUrl:     endereco do sistema de perdas (Cloudflare)
+     supabaseUrl:    Project URL do Supabase (ja preenchido)
+     publishableKey: Publishable key do Supabase (a mesma do config.js
+                     do sistema de perdas; ela e publica)
+     Com a chave preenchida, o desvio do card atualiza sozinho a
+     cada importacao da Regional. Sem ela, fica o valor fixo do card.
+     ============================================================ */
+  const PERDAS = {
+    sistemaUrl: "https://perdasourinhos.gagpp.workers.dev/",
+    supabaseUrl: "https://qerglhqhuwzzfowayrbi.supabase.co",
+    publishableKey: "sb_publishable_zPDnSVZFiMXc7qd7Yfcxyw_W_WHjzvP",
+  };
+  (function () {
+    const card = document.getElementById('perdas-card');
+    if (PERDAS.sistemaUrl) card.href = PERDAS.sistemaUrl;
+    if (!PERDAS.publishableKey) return;
+    const url = PERDAS.supabaseUrl + "/rest/v1/regional_snapshots"
+      + "?select=period_start,period_end,deviation,deviation_pp"
+      + "&store=ilike.*ourinhos*&order=period_end.desc&limit=1";
+    fetch(url, { headers: { apikey: PERDAS.publishableKey,
+                            Authorization: "Bearer " + PERDAS.publishableKey } })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(rows => {
+        if (!rows.length) return;
+        const r = rows[0];
+        const brl = v => Number(v).toLocaleString('pt-BR',
+          { style: 'currency', currency: 'BRL' });
+        const pp = Number(r.deviation_pp).toLocaleString('pt-BR',
+          { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const el = document.getElementById('perdas-value');
+        el.textContent = (Number(r.deviation) < 0 ? "-" : "") + brl(Math.abs(r.deviation))
+          + " | " + (Number(r.deviation_pp) < 0 ? "-" : "") + pp.replace("-", "") + "pp";
+        el.className = "value " + (Number(r.deviation) <= 0 ? "good" : "bad");
+        const fmt = d => d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4);
+        document.getElementById('perdas-period').textContent =
+          fmt(r.period_start) + " a " + fmt(r.period_end);
+      })
+      .catch(() => { /* mantem o valor fixo do card */ });
+  })();
+
   const members = [
     { name: 'Rogério',  month: 3,  day: 28 },
     { name: 'Vinicius', month: 8,  day: 26 },
