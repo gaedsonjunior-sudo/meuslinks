@@ -129,9 +129,11 @@
       width: 46px; height: 46px; border-radius: 14px; font-size: 22px; display: grid; place-items: center;
       background: var(--acc); color: var(--on-acc); margin-bottom: 18px;
     }
-    /* Icone do proprio sistema (mesmo do favicon) no lugar do chip generico */
-    .chip.app { background: transparent; }
-    .chip.app img {
+    /* Icone do proprio sistema (mesmo do favicon) no lugar do chip generico.
+       ATENCAO: nao usar a classe "app" aqui: .app e o container da pagina
+       (min-height:100vh) e faria o chip herdar a altura da tela inteira. */
+    .chip.app-icon { background: transparent; }
+    .chip.app-icon img {
       width: 46px; height: 46px; display: block; border-radius: 14px;
       box-shadow: 0 0 0 1px rgb(244 246 247 / .30), 0 6px 14px rgb(0 0 0 / .18);
     }
@@ -252,28 +254,28 @@
       <h2 class="section-title" id="t-links">Acesso rápido</h2>
       <div class="grid">
         <a class="card rise" style="--d:100ms" href="https://gaedsonjunior-sudo.github.io/semestoque/" target="_blank" rel="noopener noreferrer">
-          <div class="chip app" aria-hidden="true"><img src="icons/sem-estoque.svg" alt="" width="46" height="46"></div>
+          <div class="chip app-icon" aria-hidden="true"><img src="icons/sem-estoque.svg" alt="" width="46" height="46"></div>
           <svg class="i go" aria-hidden="true"><use href="#i-up"/></svg>
           <h3>Lançamentos</h3>
           <span class="sub">Sem estoque ou com erro</span>
           <span class="sr-only">(abre em nova aba)</span>
         </a>
         <a class="card rise" style="--d:150ms" href="https://gaedsonjunior-sudo.github.io/controle-recebimento/" target="_blank" rel="noopener noreferrer">
-          <div class="chip app" aria-hidden="true"><img src="icons/controle-notas.svg" alt="" width="46" height="46"></div>
+          <div class="chip app-icon" aria-hidden="true"><img src="icons/controle-notas.svg" alt="" width="46" height="46"></div>
           <svg class="i go" aria-hidden="true"><use href="#i-up"/></svg>
           <h3>Controle de Notas</h3>
           <span class="sub">No Recebimento</span>
           <span class="sr-only">(abre em nova aba)</span>
         </a>
         <a class="card rise" style="--d:200ms" href="https://gaedsonjunior-sudo.github.io/regraumterco/" target="_blank" rel="noopener noreferrer">
-          <div class="chip app" aria-hidden="true"><img src="icons/regra-um-terco.svg" alt="" width="46" height="46"></div>
+          <div class="chip app-icon" aria-hidden="true"><img src="icons/regra-um-terco.svg" alt="" width="46" height="46"></div>
           <svg class="i go" aria-hidden="true"><use href="#i-up"/></svg>
           <h3>Validade</h3>
           <span class="sub">Verificar Regra 1/3</span>
           <span class="sr-only">(abre em nova aba)</span>
         </a>
         <a class="card rise" style="--d:250ms" href="https://gaedsonjunior-sudo.github.io/inventarios/" target="_blank" rel="noopener noreferrer">
-          <div class="chip app" aria-hidden="true"><img src="icons/inventarios.svg" alt="" width="46" height="46"></div>
+          <div class="chip app-icon" aria-hidden="true"><img src="icons/inventarios.svg" alt="" width="46" height="46"></div>
           <svg class="i go" aria-hidden="true"><use href="#i-up"/></svg>
           <h3>Inventários</h3>
           <span class="sub">Resultados de inventários</span>
@@ -281,7 +283,7 @@
         </a>
         <a class="card wide rise" style="--d:300ms" id="perdas-card" href="#" target="_blank" rel="noopener noreferrer">
           <div class="perdas-top">
-            <div class="chip app" aria-hidden="true"><img src="icons/perdas.svg" alt="" width="46" height="46"></div>
+            <div class="chip app-icon" aria-hidden="true"><img src="icons/perdas.svg" alt="" width="46" height="46"></div>
             <div>
               <h3>Acompanhamento de Perdas - Ourinhos</h3>
               <span class="sub">Desvio na regional</span>
