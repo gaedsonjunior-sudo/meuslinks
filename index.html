@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>GPP - 39</title>
+  <title>GPP - 39 | Links Úteis</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#F4F6F7" media="(prefers-color-scheme: light)" />
@@ -135,14 +135,16 @@
     .sub { margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--on-sec-muted); }
 
     /* CARD LARGO - PERDAS */
-    .card.wide { grid-column: 1 / -1; min-height: 0; }
-    .perdas-top { display: flex; align-items: flex-start; gap: 14px; }
+    .card.wide { grid-column: 1 / -1; min-height: 0; text-align: center; }
+    .perdas-top { display: flex; align-items: center; justify-content: center; gap: 14px; }
     .perdas-top .chip { margin-bottom: 0; }
-    .perdas-dev { margin-top: 16px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; }
+    .perdas-dev { margin-top: 16px; display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 8px 14px; }
     .perdas-dev .value { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
     .perdas-dev .value.good { color: var(--dev-good); }
     .perdas-dev .value.bad { color: var(--dev-bad); }
     .perdas-dev .period { font-size: 13px; color: var(--on-sec-muted); }
+    .dev-sep { display: inline-block; width: 8px; height: 8px; margin: 0 10px; vertical-align: middle;
+      background: var(--acc); transform: rotate(45deg); border-radius: 2px; }
 
     /* GALERIA */
     .tile {
@@ -268,12 +270,12 @@
             <div class="chip" aria-hidden="true"><svg class="i"><use href="#i-shield"/></svg></div>
             <div>
               <h3>Acompanhamento de Perdas - Ourinhos</h3>
-              <span class="sub">Desvio Loja 39</span>
+              <span class="sub">Desvio na regional</span>
             </div>
           </div>
           <svg class="i go" aria-hidden="true"><use href="#i-up"/></svg>
           <div class="perdas-dev">
-            <span class="value good" id="perdas-value">-R$ 8.424,07 | -0,83pp</span>
+            <span class="value good" id="perdas-value">-R$ 8.424,07<span class="dev-sep" aria-hidden="true"></span>-0,83pp</span>
             <span class="period" id="perdas-period">01 a 07/12/2026</span>
           </div>
           <span class="sr-only">(abre em nova aba)</span>
@@ -347,8 +349,9 @@
         const pp = Number(r.deviation_pp).toLocaleString('pt-BR',
           { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const el = document.getElementById('perdas-value');
-        el.textContent = (Number(r.deviation) < 0 ? "-" : "") + brl(Math.abs(r.deviation))
-          + " | " + (Number(r.deviation_pp) < 0 ? "-" : "") + pp.replace("-", "") + "pp";
+        el.innerHTML = (Number(r.deviation) < 0 ? "-" : "") + brl(Math.abs(r.deviation))
+          + '<span class="dev-sep" aria-hidden="true"></span>'
+          + (Number(r.deviation_pp) < 0 ? "-" : "") + pp.replace("-", "") + "pp";
         el.className = "value " + (Number(r.deviation) <= 0 ? "good" : "bad");
         const fmt = d => d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4);
         document.getElementById('perdas-period').textContent =
