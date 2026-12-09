@@ -143,6 +143,14 @@
     .perdas-dev .value.good { color: var(--dev-good); }
     .perdas-dev .value.bad { color: var(--dev-bad); }
     .perdas-dev .period { font-size: 13px; color: var(--on-sec-muted); }
+    .perdas-dev { min-height: 34px; }
+    .skeleton-bar { display: inline-block; width: 190px; max-width: 60vw; height: 22px;
+      border-radius: 7px; vertical-align: middle;
+      background: linear-gradient(90deg, rgb(var(--acc-rgb) / .18) 25%, rgb(var(--acc-rgb) / .38) 50%, rgb(var(--acc-rgb) / .18) 75%);
+      background-size: 200% 100%; animation: skeleton-shimmer 1.2s infinite linear; }
+    .skeleton-bar.small { width: 110px; height: 13px; }
+    @keyframes skeleton-shimmer { to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) { .skeleton-bar { animation: none; } }
     .dev-sep { display: inline-block; width: 8px; height: 8px; margin: 0 10px; vertical-align: middle;
       background: var(--acc); transform: rotate(45deg); border-radius: 2px; }
 
@@ -275,8 +283,8 @@
           </div>
           <svg class="i go" aria-hidden="true"><use href="#i-up"/></svg>
           <div class="perdas-dev">
-            <span class="value good" id="perdas-value">-R$ 8.424,07<span class="dev-sep" aria-hidden="true"></span>-0,83pp</span>
-            <span class="period" id="perdas-period">01 a 07/12/2026</span>
+            <span class="value" id="perdas-value" aria-label="Carregando desvio"><span class="skeleton-bar" aria-hidden="true"></span></span>
+            <span class="period" id="perdas-period"><span class="skeleton-bar small" aria-hidden="true"></span></span>
           </div>
           <span class="sr-only">(abre em nova aba)</span>
         </a>
@@ -342,7 +350,7 @@
                             Authorization: "Bearer " + PERDAS.publishableKey } })
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(rows => {
-        if (!rows.length) return;
+        if (!rows.length) throw new Error('sem dados');
         const r = rows[0];
         const brl = v => Number(v).toLocaleString('pt-BR',
           { style: 'currency', currency: 'BRL' });
@@ -357,7 +365,10 @@
         document.getElementById('perdas-period').textContent =
           fmt(r.period_start) + " a " + fmt(r.period_end);
       })
-      .catch(() => { /* mantem o valor fixo do card */ });
+      .catch(() => {
+        document.getElementById('perdas-value').textContent = "Sem dados no momento";
+        document.getElementById('perdas-period').textContent = "";
+      });
   })();
 
   const members = [
