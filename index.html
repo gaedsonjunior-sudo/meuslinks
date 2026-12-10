@@ -210,6 +210,88 @@
     .pill { font-size: 12px; font-weight: 600; white-space: nowrap; padding: 4px 10px; border-radius: 100px; border: 1px solid var(--line); color: var(--muted); }
     .pill.soon { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
 
+
+    /* ATUALIZAR IMAGENS (admin) */
+    .admin-btn {
+      margin-left: auto; width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 17px; cursor: pointer;
+      background: transparent; color: var(--muted); border: 1px solid var(--line);
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .admin-btn:hover { color: var(--text); border-color: var(--acc); }
+    .overlay {
+      position: fixed; inset: 0; z-index: 50; display: none; place-items: end center;
+      background: rgb(10 20 38 / .55); padding: 0;
+    }
+    .overlay.open { display: grid; }
+    .sheet {
+      width: 100%; max-width: 480px; max-height: 92dvh; overflow-y: auto;
+      background: var(--bg); color: var(--text);
+      border-radius: 22px 22px 0 0; padding: 18px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 481px) {
+      .overlay { place-items: center; padding: 20px; }
+      .sheet { border-radius: 22px; }
+    }
+    .sheet-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .sheet-head h2 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+    .sheet-close {
+      margin-left: auto; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+      display: grid; place-items: center; font-size: 15px;
+      background: transparent; color: var(--muted); border: 1px solid var(--line);
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field input {
+      width: 100%; padding: 10px 12px; font: inherit; font-size: 15px;
+      background: transparent; color: var(--text);
+      border: 1px solid var(--line); border-radius: 12px; outline: none;
+    }
+    .field input:focus { border-color: var(--acc); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; font: inherit; font-size: 14px; font-weight: 600;
+      border-radius: 12px; border: 1px solid transparent; cursor: pointer;
+      background: var(--sec); color: var(--on-sec);
+      transition: opacity .2s ease;
+    }
+    .btn.block { width: 100%; }
+    .btn.ghost { background: transparent; color: var(--muted); border-color: var(--line); }
+    .btn[disabled] { opacity: .55; cursor: default; pointer-events: none; }
+    .spinner {
+      width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid currentColor; border-top-color: transparent;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .form-error { display: none; font-size: 13px; color: #C0392B; margin: 4px 0 10px; }
+    .form-error.show { display: block; }
+    @media (prefers-color-scheme: dark) { .form-error { color: #FF8A7A; } }
+    .upload-row {
+      display: flex; align-items: center; gap: 12px; padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .upload-row:first-of-type { border-top: none; }
+    .upload-row img {
+      width: 64px; height: 44px; object-fit: cover; border-radius: 10px; flex-shrink: 0;
+      background: var(--line);
+    }
+    .upload-row .info { flex: 1; min-width: 0; }
+    .upload-row h3 { font-size: 14px; font-weight: 600; }
+    .upload-row p { font-size: 12px; color: var(--muted); }
+    .upload-row .btn { padding: 8px 12px; font-size: 13px; flex-shrink: 0; }
+    .sheet-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px); z-index: 60; max-width: calc(100vw - 40px);
+      background: var(--sec); color: var(--on-sec); font-size: 14px; font-weight: 600;
+      padding: 11px 18px; border-radius: 100px; box-shadow: var(--shadow);
+      opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
     /* ENTRADA SUAVE */
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     .rise { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
@@ -234,6 +316,8 @@
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-6"/><path d="M13 17V7"/><path d="M18 17v-9"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.5V11c0 4.6 3 7.7 7 9.5 4-1.8 7-4.9 7-9.5V5.5Z"/><path d="M9 14v-3"/><path d="M12 14V9.5"/><path d="M15 14v-1.8"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/></symbol>
   </defs>
 </svg>
@@ -244,6 +328,9 @@
     <div class="brand rise">
       <img class="logo" src="favicon.png" alt="" aria-hidden="true">
       <h1>GPP 39</h1>
+      <button class="admin-btn" id="admin-open" type="button" aria-label="Atualizar imagens" title="Atualizar imagens">
+        <svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>
+      </button>
     </div>
     <p class="today rise" style="--d:60ms" id="today"></p>
   </header>
@@ -302,20 +389,20 @@
     <section aria-labelledby="t-escalas">
       <h2 class="section-title" id="t-escalas">Escalas e inventários</h2>
       <div class="grid">
-        <a class="tile sq rise" style="--d:300ms" href="images/escala.jpg" target="_blank" rel="noopener">
-          <img src="images/thumbs/escala.jpg" width="360" height="176" loading="lazy" decoding="async" alt="">
+        <a class="tile sq rise" style="--d:300ms" data-image-key="escala" href="images/escala.jpg" target="_blank" rel="noopener">
+          <img src="images/thumbs/escala.jpg" width="720" height="324" loading="lazy" decoding="async" alt="">
           <span class="open" aria-hidden="true"><svg class="i"><use href="#i-zoom"/></svg></span>
           <span class="label">Escala</span>
           <span class="sr-only">(abre imagem em nova aba)</span>
         </a>
-        <a class="tile sq rise" style="--d:340ms" href="images/inventario.jpg" target="_blank" rel="noopener">
-          <img src="images/thumbs/inventario.jpg" width="360" height="278" loading="lazy" decoding="async" alt="">
+        <a class="tile sq rise" style="--d:340ms" data-image-key="inventario" href="images/inventario.jpg" target="_blank" rel="noopener">
+          <img src="images/thumbs/inventario.jpg" width="706" height="486" loading="lazy" decoding="async" alt="">
           <span class="open" aria-hidden="true"><svg class="i"><use href="#i-zoom"/></svg></span>
           <span class="label">Inventários</span>
           <span class="sr-only">(abre imagem em nova aba)</span>
         </a>
       </div>
-      <a class="tile wide rise" style="--d:380ms" href="images/ferias.jpg" target="_blank" rel="noopener">
+      <a class="tile wide rise" style="--d:380ms" data-image-key="ferias" href="images/ferias.jpg" target="_blank" rel="noopener">
         <img src="images/thumbs/ferias.jpg" width="720" height="480" loading="lazy" decoding="async" alt="">
         <span class="open" aria-hidden="true"><svg class="i"><use href="#i-zoom"/></svg></span>
         <span class="label">Calendário de Férias</span>
@@ -331,6 +418,56 @@
 
   </main>
 </div>
+
+<div class="overlay" id="admin-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="admin-title">Atualizar imagens</h2>
+      <button class="sheet-close" id="admin-close" type="button" aria-label="Fechar">
+        <svg class="i" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <form id="admin-login">
+      <div class="field">
+        <label for="admin-email">E-mail</label>
+        <input id="admin-email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="admin-password">Senha</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="btn block" id="login-btn" type="submit">Entrar</button>
+    </form>
+
+    <div id="admin-panel" hidden>
+      <div class="upload-row" data-upload-key="escala">
+        <img alt="">
+        <div class="info"><h3>Escala</h3><p data-updated></p></div>
+        <button class="btn" type="button" data-pick>Trocar</button>
+        <input type="file" accept="image/*" hidden>
+      </div>
+      <div class="upload-row" data-upload-key="inventario">
+        <img alt="">
+        <div class="info"><h3>Inventários</h3><p data-updated></p></div>
+        <button class="btn" type="button" data-pick>Trocar</button>
+        <input type="file" accept="image/*" hidden>
+      </div>
+      <div class="upload-row" data-upload-key="ferias">
+        <img alt="">
+        <div class="info"><h3>Calendário de Férias</h3><p data-updated></p></div>
+        <button class="btn" type="button" data-pick>Trocar</button>
+        <input type="file" accept="image/*" hidden>
+      </div>
+      <p class="form-error" id="upload-error" role="alert"></p>
+      <div class="sheet-foot">
+        <button class="btn ghost" id="admin-logout" type="button">Sair</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   /* ============================================================
@@ -434,6 +571,277 @@
           ${pill(m.days, m.month)}
         </li>`).join('')}
     </ul>`;
+  /* ============================================================
+     IMAGENS (Escala, Inventarios, Ferias) pelo proprio sistema
+     - Leitura publica: tabela gpp39_images + bucket gpp39-images
+       no mesmo Supabase do Acompanhamento de Perdas.
+     - Troca: login do admin (mesmo usuario do sistema de perdas);
+       a miniatura e gerada aqui no navegador, na hora do envio.
+     - Sem a tabela/bucket configurados, valem as imagens da pasta
+       images/ (comportamento antigo).
+     ============================================================ */
+  (function () {
+    const BUCKET = "gpp39-images";
+    const LABELS = { escala: "Escala", inventario: "Inventários", ferias: "Calendário de Férias" };
+    const current = {}; // key -> {full_path, thumb_path, updated_at}
+    const $ = id => document.getElementById(id);
+    const overlay = $("admin-overlay"), loginForm = $("admin-login"), panel = $("admin-panel");
+    const loginError = $("login-error"), uploadError = $("upload-error"), toastEl = $("toast");
+    let toastTimer = null;
+
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+    }
+    function setLoading(btn, loading, label) {
+      if (loading) {
+        btn.dataset.label = btn.innerHTML;
+        btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>' + (label || "Aguarde");
+        btn.disabled = true;
+      } else {
+        btn.innerHTML = btn.dataset.label || btn.innerHTML;
+        btn.disabled = false;
+      }
+    }
+    function publicUrl(path, version) {
+      return PERDAS.supabaseUrl + "/storage/v1/object/public/" + BUCKET + "/"
+        + path.split("/").map(encodeURIComponent).join("/")
+        + (version ? "?v=" + encodeURIComponent(version) : "");
+    }
+    function applyImage(key) {
+      const row = current[key];
+      if (!row) return;
+      const tile = document.querySelector('[data-image-key="' + key + '"]');
+      if (tile) {
+        tile.href = publicUrl(row.full_path, row.updated_at);
+        tile.querySelector("img").src = publicUrl(row.thumb_path, row.updated_at);
+      }
+      const up = document.querySelector('[data-upload-key="' + key + '"]');
+      if (up) {
+        up.querySelector("img").src = publicUrl(row.thumb_path, row.updated_at);
+        up.querySelector("[data-updated]").textContent = row.updated_at
+          ? "Atualizada em " + new Date(row.updated_at).toLocaleDateString("pt-BR")
+          : "";
+      }
+    }
+    function syncPanelPreviews() {
+      document.querySelectorAll("[data-upload-key]").forEach(up => {
+        const key = up.dataset.uploadKey;
+        if (current[key]) { applyImage(key); return; }
+        const tile = document.querySelector('[data-image-key="' + key + '"] img');
+        if (tile) up.querySelector("img").src = tile.src;
+      });
+    }
+    function loadImages() {
+      return fetch(PERDAS.supabaseUrl + "/rest/v1/gpp39_images?select=key,full_path,thumb_path,updated_at",
+        { headers: { apikey: PERDAS.publishableKey, Authorization: "Bearer " + PERDAS.publishableKey } })
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(rows => { rows.forEach(r => { current[r.key] = r; applyImage(r.key); }); })
+        .catch(() => { /* sem configuracao ainda: ficam as imagens locais */ });
+    }
+    loadImages();
+
+    /* ---------- sessao do admin ---------- */
+    const SESSION_KEY = "gpp39-admin-session";
+    function getSession() {
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) { return null; }
+    }
+    function setSession(s) {
+      if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else localStorage.removeItem(SESSION_KEY);
+    }
+    function authHeaders(token) {
+      return { apikey: PERDAS.publishableKey, Authorization: "Bearer " + token,
+               "Content-Type": "application/json" };
+    }
+    async function validToken() {
+      const s = getSession();
+      if (!s) return null;
+      if (s.expires_at && s.expires_at * 1000 > Date.now() + 60000) return s.access_token;
+      if (!s.refresh_token) { setSession(null); return null; }
+      const r = await fetch(PERDAS.supabaseUrl + "/auth/v1/token?grant_type=refresh_token", {
+        method: "POST", headers: authHeaders(PERDAS.publishableKey),
+        body: JSON.stringify({ refresh_token: s.refresh_token })
+      });
+      if (!r.ok) { setSession(null); return null; }
+      const data = await r.json();
+      setSession(data);
+      return data.access_token;
+    }
+    async function checkAdmin(token) {
+      const s = getSession();
+      const userId = s && s.user && s.user.id;
+      if (!userId) return false;
+      const r = await fetch(PERDAS.supabaseUrl + "/rest/v1/profiles?id=eq." + userId + "&select=role",
+        { headers: authHeaders(token) });
+      if (!r.ok) return false;
+      const rows = await r.json();
+      return rows.length > 0 && rows[0].role === "admin";
+    }
+    function showPanel(show) {
+      loginForm.hidden = show;
+      panel.hidden = !show;
+      if (show) syncPanelPreviews();
+    }
+
+    async function openAdmin() {
+      overlay.classList.add("open");
+      loginError.classList.remove("show");
+      uploadError.classList.remove("show");
+      const token = await validToken().catch(() => null);
+      if (token && await checkAdmin(token).catch(() => false)) { showPanel(true); return; }
+      if (token) setSession(null);
+      showPanel(false);
+      setTimeout(() => $("admin-email").focus(), 60);
+    }
+    function closeAdmin() { overlay.classList.remove("open"); }
+    $("admin-open").addEventListener("click", openAdmin);
+    $("admin-close").addEventListener("click", closeAdmin);
+    overlay.addEventListener("click", e => { if (e.target === overlay) closeAdmin(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeAdmin(); });
+
+    loginForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = $("login-btn");
+      loginError.classList.remove("show");
+      setLoading(btn, true, "Entrando");
+      try {
+        const r = await fetch(PERDAS.supabaseUrl + "/auth/v1/token?grant_type=password", {
+          method: "POST", headers: authHeaders(PERDAS.publishableKey),
+          body: JSON.stringify({ email: $("admin-email").value.trim(),
+                                 password: $("admin-password").value })
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error("E-mail ou senha incorretos.");
+        setSession(data);
+        if (!await checkAdmin(data.access_token)) {
+          setSession(null);
+          throw new Error("Este usuário não é administrador.");
+        }
+        $("admin-password").value = "";
+        showPanel(true);
+      } catch (err) {
+        loginError.textContent = err.message || "Não foi possível entrar. Tente de novo.";
+        loginError.classList.add("show");
+      } finally { setLoading(btn, false); }
+    });
+
+    $("admin-logout").addEventListener("click", async e => {
+      const btn = e.currentTarget;
+      setLoading(btn, true, "Saindo");
+      try {
+        const token = await validToken().catch(() => null);
+        if (token) await fetch(PERDAS.supabaseUrl + "/auth/v1/logout",
+          { method: "POST", headers: authHeaders(token) }).catch(() => {});
+      } finally {
+        setSession(null);
+        setLoading(btn, false);
+        showPanel(false);
+      }
+    });
+
+    /* ---------- envio com miniatura automatica ---------- */
+    async function decode(file) {
+      try { return await createImageBitmap(file, { imageOrientation: "from-image" }); }
+      catch (e) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = URL.createObjectURL(file);
+        });
+      }
+    }
+    function resizedBlob(source, maxSide, quality) {
+      const w = source.width, h = source.height;
+      const scale = Math.min(1, maxSide / Math.max(w, h));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+      return new Promise((resolve, reject) =>
+        canvas.toBlob(b => b ? resolve(b) : reject(new Error("Falha ao preparar a imagem.")),
+                      "image/jpeg", quality));
+    }
+    async function uploadObject(token, path, blob) {
+      const r = await fetch(PERDAS.supabaseUrl + "/storage/v1/object/" + BUCKET + "/" + path, {
+        method: "POST",
+        headers: { apikey: PERDAS.publishableKey, Authorization: "Bearer " + token,
+                   "Content-Type": "image/jpeg", "x-upsert": "true" },
+        body: blob
+      });
+      if (!r.ok) {
+        const data = await r.json().catch(() => ({}));
+        const msg = (data.message || data.error || "") + "";
+        if (r.status === 404 || /bucket/i.test(msg))
+          throw new Error("Falta executar o SQL de configuração no Supabase.");
+        throw new Error("Não foi possível enviar a imagem. Tente de novo.");
+      }
+    }
+    async function sendImage(key, file, btn) {
+      uploadError.classList.remove("show");
+      setLoading(btn, true, "Enviando");
+      try {
+        const token = await validToken();
+        if (!token || !await checkAdmin(token)) {
+          setSession(null); showPanel(false);
+          throw new Error("Sessão expirada. Entre de novo.");
+        }
+        const source = await decode(file);
+        const [full, thumb] = await Promise.all([
+          resizedBlob(source, 1920, .88),
+          resizedBlob(source, 720, .82)
+        ]);
+        const stamp = Date.now();
+        const fullPath = key + "/" + stamp + ".jpg";
+        const thumbPath = key + "/" + stamp + "-thumb.jpg";
+        await uploadObject(token, fullPath, full);
+        await uploadObject(token, thumbPath, thumb);
+        const updatedAt = new Date().toISOString();
+        const r = await fetch(PERDAS.supabaseUrl + "/rest/v1/gpp39_images?on_conflict=key", {
+          method: "POST",
+          headers: Object.assign(authHeaders(token),
+            { Prefer: "resolution=merge-duplicates,return=representation" }),
+          body: JSON.stringify({ key: key, full_path: fullPath,
+                                 thumb_path: thumbPath, updated_at: updatedAt })
+        });
+        if (!r.ok) {
+          if (r.status === 404) throw new Error("Falta executar o SQL de configuração no Supabase.");
+          throw new Error("A imagem subiu, mas não foi possível publicar. Tente de novo.");
+        }
+        const old = current[key];
+        current[key] = { key: key, full_path: fullPath, thumb_path: thumbPath, updated_at: updatedAt };
+        applyImage(key);
+        toast(LABELS[key] + " atualizada.");
+        // limpa os arquivos antigos (sem travar o sucesso se falhar)
+        if (old && old.full_path !== fullPath) {
+          fetch(PERDAS.supabaseUrl + "/storage/v1/object/" + BUCKET, {
+            method: "DELETE", headers: authHeaders(token),
+            body: JSON.stringify({ prefixes: [old.full_path, old.thumb_path] })
+          }).catch(() => {});
+        }
+      } catch (err) {
+        uploadError.textContent = err.message || "Não foi possível enviar. Tente de novo.";
+        uploadError.classList.add("show");
+      } finally { setLoading(btn, false); }
+    }
+    document.querySelectorAll("[data-upload-key]").forEach(row => {
+      const btn = row.querySelector("[data-pick]");
+      const input = row.querySelector('input[type="file"]');
+      btn.addEventListener("click", () => input.click());
+      input.addEventListener("change", () => {
+        const file = input.files && input.files[0];
+        input.value = "";
+        if (file) sendImage(row.dataset.uploadKey, file, btn);
+      });
+    });
+  })();
+
 </script>
 </body>
 </html>
