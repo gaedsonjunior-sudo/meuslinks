@@ -10,6 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://qerglhqhuwzzfowayrbi.supabase.co">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
@@ -34,7 +35,6 @@
       --text: #22406B;
       --muted: #4D6283;
       --line: rgb(34 64 107 / .16);
-      --ring: #22406B;
       --shadow: 0 10px 24px rgb(34 64 107 / .22);
       --glow-1: rgb(255 159 28 / .16);
       --glow-2: rgb(34 64 107 / .10);
@@ -57,8 +57,7 @@
         --text: #F4F1EA;
         --muted: #B9C0CE;
         --line: rgb(244 241 234 / .16);
-        --ring: #F4F1EA;
-        --shadow: 0 10px 28px rgb(4 10 24 / .45);
+          --shadow: 0 10px 28px rgb(4 10 24 / .45);
         --glow-1: rgb(88 56 160 / .42);      /* roxo escuro, só como brilho ambiente */
         --glow-2: rgb(181 138 69 / .14);
         --dev-good: #15803D;
@@ -75,7 +74,8 @@
       -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 16px; }
+    :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+    a:focus-visible { border-radius: 16px; }
 
     .app { position: relative; max-width: 480px; min-height: 100vh; margin: 0 auto; overflow: hidden; isolation: isolate; }
     .app::before {
@@ -158,7 +158,7 @@
       background-size: 200% 100%; animation: skeleton-shimmer 1.2s infinite linear; }
     .skeleton-bar.small { width: 110px; height: 13px; }
     @keyframes skeleton-shimmer { to { background-position: -200% 0; } }
-    @media (prefers-reduced-motion: reduce) { .skeleton-bar { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .skeleton-bar, .tile.is-loading { animation: none; } }
     .dev-sep { display: inline-block; width: 8px; height: 8px; margin: 0 10px; vertical-align: middle;
       background: var(--acc); transform: rotate(45deg); border-radius: 2px; }
 
@@ -171,7 +171,13 @@
     .tile:hover { border-color: var(--acc); }
     .tile.sq { height: 148px; }
     .tile.wide { height: 128px; margin-top: 12px; }
-    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1; transition: opacity .25s ease, transform .5s ease; }
+    /* Enquanto a imagem atual nao confirma, skeleton no lugar da thumb antiga. */
+    .tile.is-loading {
+      background: linear-gradient(100deg, rgb(var(--acc-rgb) / .14) 25%, rgb(var(--acc-rgb) / .34) 50%, rgb(var(--acc-rgb) / .14) 75%);
+      background-size: 200% 100%; animation: skeleton-shimmer 1.2s infinite linear;
+    }
+    .tile.is-loading img { opacity: 0; }
     .tile:hover img { transform: scale(1.05); }
     .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(12 24 44 / .88) 0%, rgb(12 24 44 / .28) 55%, rgb(12 24 44 / .05) 100%); }
     .tile .label { position: absolute; z-index: 1; left: 14px; bottom: 12px; color: #fff; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
@@ -248,7 +254,7 @@
       background: transparent; color: var(--text);
       border: 1px solid var(--line); border-radius: 12px; outline: none;
     }
-    .field input:focus { border-color: var(--acc); }
+    .field input:focus { border-color: var(--acc); outline: none; box-shadow: 0 0 0 3px rgb(var(--acc-rgb) / .25); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 16px; font: inherit; font-size: 14px; font-weight: 600;
@@ -389,21 +395,21 @@
     <section aria-labelledby="t-escalas">
       <h2 class="section-title" id="t-escalas">Escalas e inventários</h2>
       <div class="grid">
-        <a class="tile sq rise" style="--d:300ms" data-image-key="escala" href="images/escala.jpg" target="_blank" rel="noopener">
-          <img src="images/thumbs/escala.jpg" width="720" height="324" loading="lazy" decoding="async" alt="">
+        <a class="tile sq rise is-loading" style="--d:300ms" data-image-key="escala" aria-busy="true" href="images/escala.jpg" target="_blank" rel="noopener">
+          <img src="images/thumbs/escala.jpg" width="720" height="324" loading="eager" decoding="async" alt="">
           <span class="open" aria-hidden="true"><svg class="i"><use href="#i-zoom"/></svg></span>
           <span class="label">Escala</span>
           <span class="sr-only">(abre imagem em nova aba)</span>
         </a>
-        <a class="tile sq rise" style="--d:340ms" data-image-key="inventario" href="images/inventario.jpg" target="_blank" rel="noopener">
-          <img src="images/thumbs/inventario.jpg" width="706" height="486" loading="lazy" decoding="async" alt="">
+        <a class="tile sq rise is-loading" style="--d:340ms" data-image-key="inventario" aria-busy="true" href="images/inventario.jpg" target="_blank" rel="noopener">
+          <img src="images/thumbs/inventario.jpg" width="706" height="486" loading="eager" decoding="async" alt="">
           <span class="open" aria-hidden="true"><svg class="i"><use href="#i-zoom"/></svg></span>
           <span class="label">Inventários</span>
           <span class="sr-only">(abre imagem em nova aba)</span>
         </a>
       </div>
-      <a class="tile wide rise" style="--d:380ms" data-image-key="ferias" href="images/ferias.jpg" target="_blank" rel="noopener">
-        <img src="images/thumbs/ferias.jpg" width="720" height="480" loading="lazy" decoding="async" alt="">
+      <a class="tile wide rise is-loading" style="--d:380ms" data-image-key="ferias" aria-busy="true" href="images/ferias.jpg" target="_blank" rel="noopener">
+        <img src="images/thumbs/ferias.jpg" width="720" height="480" loading="eager" decoding="async" alt="">
         <span class="open" aria-hidden="true"><svg class="i"><use href="#i-zoom"/></svg></span>
         <span class="label">Calendário de Férias</span>
         <span class="hint" aria-hidden="true">Toque para ampliar</span>
@@ -610,17 +616,32 @@
         + path.split("/").map(encodeURIComponent).join("/")
         + (version ? "?v=" + encodeURIComponent(version) : "");
     }
+    function revealTile(tile) {
+      if (!tile) return;
+      tile.classList.remove("is-loading");
+      tile.removeAttribute("aria-busy");
+    }
     function applyImage(key) {
       const row = current[key];
       if (!row) return;
       const tile = document.querySelector('[data-image-key="' + key + '"]');
+      const thumbUrl = publicUrl(row.thumb_path, row.updated_at);
       if (tile) {
-        tile.href = publicUrl(row.full_path, row.updated_at);
-        tile.querySelector("img").src = publicUrl(row.thumb_path, row.updated_at);
+        const img = tile.querySelector("img");
+        // So troca e revela depois que a thumb atual carregou: a antiga
+        // (local, no HTML) nunca aparece piscando na abertura.
+        const preload = new Image();
+        preload.onload = () => {
+          tile.href = publicUrl(row.full_path, row.updated_at);
+          img.src = thumbUrl;
+          revealTile(tile);
+        };
+        preload.onerror = () => revealTile(tile); // sem rede: vale a local
+        preload.src = thumbUrl;
       }
       const up = document.querySelector('[data-upload-key="' + key + '"]');
       if (up) {
-        up.querySelector("img").src = publicUrl(row.thumb_path, row.updated_at);
+        up.querySelector("img").src = thumbUrl;
         up.querySelector("[data-updated]").textContent = row.updated_at
           ? "Atualizada em " + new Date(row.updated_at).toLocaleDateString("pt-BR")
           : "";
@@ -635,11 +656,25 @@
       });
     }
     function loadImages() {
+      const controller = ("AbortController" in window) ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 10000) : null;
       return fetch(PERDAS.supabaseUrl + "/rest/v1/gpp39_images?select=key,full_path,thumb_path,updated_at",
-        { headers: { apikey: PERDAS.publishableKey, Authorization: "Bearer " + PERDAS.publishableKey } })
+        { headers: { apikey: PERDAS.publishableKey, Authorization: "Bearer " + PERDAS.publishableKey },
+          signal: controller ? controller.signal : undefined })
         .then(r => r.ok ? r.json() : Promise.reject(r.status))
-        .then(rows => { rows.forEach(r => { current[r.key] = r; applyImage(r.key); }); })
-        .catch(() => { /* sem configuracao ainda: ficam as imagens locais */ });
+        .then(rows => {
+          const seen = {};
+          rows.forEach(r => { seen[r.key] = true; current[r.key] = r; applyImage(r.key); });
+          // Card sem imagem no sistema: revela a local, sem ficar em skeleton.
+          document.querySelectorAll("[data-image-key]").forEach(tile => {
+            if (!seen[tile.dataset.imageKey]) revealTile(tile);
+          });
+        })
+        .catch(() => {
+          // Sem configuracao ou sem rede: revelam as imagens locais.
+          document.querySelectorAll("[data-image-key]").forEach(revealTile);
+        })
+        .finally(() => { if (timer) clearTimeout(timer); });
     }
     loadImages();
 
