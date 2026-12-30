@@ -74,6 +74,7 @@
       -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
     :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
     a:focus-visible { border-radius: 16px; }
 
@@ -188,24 +189,39 @@
     }
 
     /* ANIVERSARIANTES */
+    .section-edit {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 14px; cursor: pointer;
+      background: transparent; color: var(--muted); border: 1px solid var(--line);
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .section-edit:hover { color: var(--text); border-color: var(--acc); }
     .feature {
-      display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--r-lg);
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px;
       background: var(--sec); color: var(--on-sec); box-shadow: var(--shadow);
     }
     .av {
       width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; font-size: 16px; font-weight: 700;
       display: grid; place-items: center; color: var(--text); border: 2px solid var(--acc);
     }
-    .feature .av { width: 52px; height: 52px; font-size: 20px; background: var(--acc); color: var(--on-acc); border: none; }
-    .feature .tag { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--on-sec-muted); }
-    .feature h3 { font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+    .feature .av { width: 42px; height: 42px; font-size: 17px; background: var(--acc); color: var(--on-acc); border: none; }
+    .feature .tag { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--on-sec-muted); }
+    .feature h3 { font-size: 16px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
     .feature p { font-size: 13px; color: var(--on-sec-muted); }
     .count {
-      margin-left: auto; min-width: 64px; padding: 10px 8px; border-radius: 14px; text-align: center; line-height: 1;
+      margin-left: auto; min-width: 54px; padding: 7px 8px; border-radius: 12px; text-align: center; line-height: 1;
       background: var(--acc); color: var(--on-acc);
     }
-    .count b { display: block; font-size: 28px; font-weight: 700; letter-spacing: -.04em; }
-    .count span { font-size: 12px; font-weight: 600; }
+    .count b { display: block; font-size: 21px; font-weight: 700; letter-spacing: -.04em; }
+    .count span { font-size: 11px; font-weight: 600; }
+    .bday-empty { padding: 6px 4px 0; font-size: 14px; color: var(--muted); }
+    .bday-skeleton { padding: 4px 4px 0; }
+    .bday-skeleton .sk-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .bday-skeleton .sk-row:first-child { border-top: none; }
+    .bday-skeleton .sk-av.skeleton-bar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; }
+    .bday-skeleton .sk-lines { flex: 1; display: grid; gap: 7px; }
+    .bday-skeleton .skeleton-bar { width: 130px; height: 14px; }
+    .bday-skeleton .skeleton-bar.small { width: 90px; height: 11px; }
 
     .list { list-style: none; padding: 4px 4px 0; }
     .row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
@@ -249,12 +265,14 @@
     }
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    .field input {
+    .field input, .field select {
       width: 100%; padding: 10px 12px; font: inherit; font-size: 15px;
       background: transparent; color: var(--text);
       border: 1px solid var(--line); border-radius: 12px; outline: none;
     }
-    .field input:focus { border-color: var(--acc); outline: none; box-shadow: 0 0 0 3px rgb(var(--acc-rgb) / .25); }
+    .field select option { color: #22406B; }
+    .field input:focus, .field select:focus { border-color: var(--acc); outline: none; box-shadow: 0 0 0 3px rgb(var(--acc-rgb) / .25); }
+    .field-row { display: grid; grid-template-columns: 88px 1fr; gap: 10px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 16px; font: inherit; font-size: 14px; font-weight: 600;
@@ -288,6 +306,31 @@
     .upload-row p { font-size: 12px; color: var(--muted); }
     .upload-row .btn { padding: 8px 12px; font-size: 13px; flex-shrink: 0; }
     .sheet-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .admin-subhead {
+      margin: 20px 0 4px; font-size: 12px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    }
+    .admin-subhead:first-child { margin-top: 0; }
+    .btn.small { padding: 7px 11px; font-size: 13px; border-radius: 10px; }
+    .btn.danger { background: transparent; color: #C0392B; border-color: rgb(192 57 43 / .45); }
+    @media (prefers-color-scheme: dark) { .btn.danger { color: #FF8A7A; border-color: rgb(255 138 122 / .45); } }
+    .bday-admin-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .bday-admin-row:first-child { border-top: none; }
+    .bday-admin-row .info { flex: 1; min-width: 0; }
+    .bday-admin-row h3 { font-size: 14px; font-weight: 600; }
+    .bday-admin-row p { font-size: 12px; color: var(--muted); }
+    .bday-admin-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .bday-form { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .bday-form-actions { display: flex; gap: 8px; }
+    .bday-form-actions .btn { flex: 1; }
+    .bday-setup-note {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px;
+      border: 1px solid var(--line); color: var(--muted);
+    }
+    .bday-setup-note .btn { margin-top: 8px; }
     .toast {
       position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
       transform: translate(-50%, 16px); z-index: 60; max-width: calc(100vw - 40px);
@@ -325,6 +368,7 @@
     <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
   </defs>
 </svg>
 
@@ -334,7 +378,7 @@
     <div class="brand rise">
       <img class="logo" src="favicon.png" alt="" aria-hidden="true">
       <h1>GPP 39</h1>
-      <button class="admin-btn" id="admin-open" type="button" aria-label="Atualizar imagens" title="Atualizar imagens">
+      <button class="admin-btn" id="admin-open" type="button" aria-label="Admin" title="Admin">
         <svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>
       </button>
     </div>
@@ -418,8 +462,12 @@
     </section>
 
     <section aria-labelledby="t-aniv">
-      <h2 class="section-title" id="t-aniv">Aniversariantes do time</h2>
-      <div class="rise" style="--d:420ms" id="bday"></div>
+      <h2 class="section-title" id="t-aniv">Aniversariantes do time
+        <button class="section-edit" id="bday-edit-open" type="button" aria-label="Editar aniversariantes" title="Editar aniversariantes">
+          <svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>
+        </button>
+      </h2>
+      <div class="rise" style="--d:420ms" id="bday" aria-busy="true"></div>
     </section>
 
   </main>
@@ -428,7 +476,7 @@
 <div class="overlay" id="admin-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-title">
   <div class="sheet">
     <div class="sheet-head">
-      <h2 id="admin-title">Atualizar imagens</h2>
+      <h2 id="admin-title">Admin</h2>
       <button class="sheet-close" id="admin-close" type="button" aria-label="Fechar">
         <svg class="i" aria-hidden="true"><use href="#i-x"/></svg>
       </button>
@@ -448,6 +496,7 @@
     </form>
 
     <div id="admin-panel" hidden>
+      <h3 class="admin-subhead">Imagens</h3>
       <div class="upload-row" data-upload-key="escala">
         <img alt="">
         <div class="info"><h3>Escala</h3><p data-updated></p></div>
@@ -467,6 +516,35 @@
         <input type="file" accept="image/*" hidden>
       </div>
       <p class="form-error" id="upload-error" role="alert"></p>
+
+      <h3 class="admin-subhead" id="bday-admin-head">Aniversariantes</h3>
+      <div id="bday-admin-list"></div>
+      <div class="bday-setup-note" id="bday-setup-note" hidden>
+        Não foi possível carregar os aniversariantes do sistema. Se o SQL de configuração ainda não foi executado no Supabase, rode ele e toque em tentar de novo.
+        <br><button class="btn small ghost" id="bday-retry" type="button">Tentar de novo</button>
+      </div>
+      <form class="bday-form" id="bday-form">
+        <div class="field">
+          <label for="bday-name">Nome</label>
+          <input id="bday-name" type="text" autocomplete="off" maxlength="60" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bday-day">Dia</label>
+            <input id="bday-day" type="number" min="1" max="31" step="1" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="bday-month">Mês</label>
+            <select id="bday-month" required></select>
+          </div>
+        </div>
+        <p class="form-error" id="bday-error" role="alert"></p>
+        <div class="bday-form-actions">
+          <button class="btn ghost" id="bday-cancel" type="button" hidden>Cancelar</button>
+          <button class="btn" id="bday-save" type="submit">Adicionar</button>
+        </div>
+      </form>
+
       <div class="sheet-foot">
         <button class="btn ghost" id="admin-logout" type="button">Sair</button>
       </div>
@@ -522,69 +600,17 @@
       });
   })();
 
-  const members = [
-    { name: 'Rogério',  month: 3,  day: 28 },
-    { name: 'Vinicius', month: 8,  day: 26 },
-    { name: 'Celso',    month: 11, day: 4  },
-    { name: 'Edson',    month: 12, day: 22 },
-  ];
-  const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-  const MS_DAY = 86400000;
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-  const dateStr = today.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-  document.getElementById('today').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
-
-  function nextOccurrence(m) {
-    let d = new Date(today.getFullYear(), m.month - 1, m.day);
-    if (d < today) d = new Date(today.getFullYear() + 1, m.month - 1, m.day);
-    return d;
-  }
-
-  function pill(days, month) {
-    if (days === 0) return '<span class="pill soon">Hoje!</span>';
-    if (days === 1) return '<span class="pill soon">Amanhã</span>';
-    if (month === today.getMonth() + 1) return `<span class="pill soon">Em ${days} dias</span>`;
-    if (month === (today.getMonth() + 1) % 12 + 1) return '<span class="pill">Mês que vem</span>';
-    return `<span class="pill">${monthNames[month - 1].slice(0, 3)}</span>`;
-  }
-
-  const sorted = members
-    .map(m => ({ ...m, days: Math.round((nextOccurrence(m) - today) / MS_DAY) }))
-    .sort((a, b) => a.days - b.days);
-
-  const [first, ...rest] = sorted;
-  const countdown = first.days === 0
-    ? '<b>Hoje</b><span>é o dia!</span>'
-    : `<b>${first.days}</b><span>${first.days === 1 ? 'dia' : 'dias'}</span>`;
-
-  document.getElementById('bday').innerHTML = `
-    <div class="feature">
-      <div class="av" aria-hidden="true">${first.name[0]}</div>
-      <div>
-        <div class="tag">Próximo aniversário</div>
-        <h3>${first.name}</h3>
-        <p>${first.day} de ${monthNames[first.month - 1]}</p>
-      </div>
-      <div class="count">${countdown}</div>
-    </div>
-    <ul class="list">
-      ${rest.map(m => `
-        <li class="row">
-          <div class="av" aria-hidden="true">${m.name[0]}</div>
-          <div class="info"><h3>${m.name}</h3><p>${m.day} de ${monthNames[m.month - 1]}</p></div>
-          ${pill(m.days, m.month)}
-        </li>`).join('')}
-    </ul>`;
   /* ============================================================
-     IMAGENS (Escala, Inventarios, Ferias) pelo proprio sistema
-     - Leitura publica: tabela gpp39_images + bucket gpp39-images
-       no mesmo Supabase do Acompanhamento de Perdas.
-     - Troca: login do admin (mesmo usuario do sistema de perdas);
-       a miniatura e gerada aqui no navegador, na hora do envio.
-     - Sem a tabela/bucket configurados, valem as imagens da pasta
-       images/ (comportamento antigo).
+     ADMIN pelo proprio sistema (imagens e aniversariantes)
+     - Leitura publica: tabelas gpp39_images e gpp39_birthdays +
+       bucket gpp39-images, no mesmo Supabase do Acompanhamento
+       de Perdas.
+     - Alteracao: login do admin (mesmo usuario do sistema de
+       perdas); a miniatura da imagem e gerada aqui no navegador,
+       na hora do envio.
+     - Sem as tabelas configuradas, valem as imagens da pasta
+       images/ e a lista fixa de aniversariantes (comportamento
+       antigo), reveladas so depois que a busca falha.
      ============================================================ */
   (function () {
     const BUCKET = "gpp39-images";
@@ -678,6 +704,306 @@
     }
     loadImages();
 
+    /* ---------- aniversariantes ---------- */
+    const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    const MS_DAY = 86400000;
+    const nowDate = new Date();
+    const today = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
+    const dateStr = today.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    document.getElementById('today').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+
+    // Lista antiga, usada so se a tabela ainda nao existir ou a busca falhar.
+    const FALLBACK_BIRTHDAYS = [
+      { id: null, name: 'Rogério',  month: 3,  day: 28 },
+      { id: null, name: 'Vinicius', month: 8,  day: 26 },
+      { id: null, name: 'Celso',    month: 11, day: 4  },
+      { id: null, name: 'Edson',    month: 12, day: 22 },
+    ];
+    let birthdays = [];
+    let birthdaysLoaded = false;     // ja houve uma resposta (ou a falha dela)
+    let birthdaysConfigured = false; // tabela respondeu: CRUD liberado
+    let editingId = null;
+    let confirmingId = null;
+    let bdayBusy = false;
+
+    const bdayMonthSelect = $("bday-month");
+    monthNames.forEach((name, i) => {
+      const opt = document.createElement("option");
+      opt.value = String(i + 1);
+      opt.textContent = name;
+      bdayMonthSelect.appendChild(opt);
+    });
+    bdayMonthSelect.value = String(today.getMonth() + 1);
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, c =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function nextOccurrence(m) {
+      let d = new Date(today.getFullYear(), m.month - 1, m.day);
+      if (d < today) d = new Date(today.getFullYear() + 1, m.month - 1, m.day);
+      return d;
+    }
+    // 0 = neste mes, 1 = mes que vem, 2+ = mais longe (conta o ano na virada).
+    function monthDiff(occurrence) {
+      return (occurrence.getFullYear() * 12 + occurrence.getMonth())
+           - (today.getFullYear() * 12 + today.getMonth());
+    }
+    function passedThisYear(m) {
+      return new Date(today.getFullYear(), m.month - 1, m.day) < today;
+    }
+    function bdayPill(m) {
+      // Aniversario deste mes que ja passou fica sem badge (era o
+      // "Em 359 dias" de quem fez aniversario dias antes, no mesmo mes).
+      if (passedThisYear(m) && m.month === today.getMonth() + 1) return "";
+      if (m.days === 0) return '<span class="pill soon">Hoje!</span>';
+      if (m.days === 1) return '<span class="pill soon">Amanhã</span>';
+      const diff = monthDiff(m.occurrence);
+      if (diff === 0) return `<span class="pill soon">Em ${m.days} dias</span>`;
+      if (diff === 1) return '<span class="pill">Mês que vem</span>';
+      return `<span class="pill">${monthNames[m.month - 1].slice(0, 3)}</span>`;
+    }
+    function bdayRow(m) {
+      return `
+        <li class="row">
+          <div class="av" aria-hidden="true">${escapeHtml(m.name.trim().charAt(0).toUpperCase())}</div>
+          <div class="info"><h3>${escapeHtml(m.name)}</h3><p>${m.day} de ${monthNames[m.month - 1]}</p></div>
+          ${bdayPill(m)}
+        </li>`;
+    }
+    function renderBdaySkeleton() {
+      const row = `
+        <div class="sk-row" aria-hidden="true">
+          <span class="sk-av skeleton-bar"></span>
+          <span class="sk-lines"><span class="skeleton-bar"></span><span class="skeleton-bar small"></span></span>
+        </div>`;
+      $("bday").innerHTML = `<div class="bday-skeleton">${row}${row}${row}</div>`;
+    }
+    function renderBirthdays() {
+      const box = $("bday");
+      box.removeAttribute("aria-busy");
+      if (!birthdays.length) {
+        box.innerHTML = '<p class="bday-empty">Nenhum aniversariante cadastrado.</p>';
+        return;
+      }
+      const sorted = birthdays
+        .map(m => {
+          const occurrence = nextOccurrence(m);
+          return { ...m, occurrence, days: Math.round((occurrence - today) / MS_DAY) };
+        })
+        .sort((a, b) => a.days - b.days || a.name.localeCompare(b.name, "pt-BR"));
+      const first = sorted[0];
+      // Destaque so do proximo, e so quando ele cai neste mes ou no mes
+      // que vem: aniversario em marco ganha destaque a partir de fevereiro.
+      const highlight = monthDiff(first.occurrence) <= 1;
+      const list = highlight ? sorted.slice(1) : sorted;
+      const countdown = first.days === 0
+        ? '<b>Hoje</b><span>é o dia!</span>'
+        : `<b>${first.days}</b><span>${first.days === 1 ? 'dia' : 'dias'}</span>`;
+      box.innerHTML = `
+        ${highlight ? `
+        <div class="feature">
+          <div class="av" aria-hidden="true">${escapeHtml(first.name.trim().charAt(0).toUpperCase())}</div>
+          <div>
+            <div class="tag">Próximo aniversário</div>
+            <h3>${escapeHtml(first.name)}</h3>
+            <p>${first.day} de ${monthNames[first.month - 1]}</p>
+          </div>
+          <div class="count">${countdown}</div>
+        </div>` : ""}
+        ${list.length ? `<ul class="list">${list.map(bdayRow).join("")}</ul>` : ""}`;
+    }
+    function renderBdayAdmin() {
+      const listEl = $("bday-admin-list");
+      const note = $("bday-setup-note");
+      const form = $("bday-form");
+      note.hidden = birthdaysConfigured;
+      form.hidden = !birthdaysConfigured;
+      if (!birthdays.length) {
+        listEl.innerHTML = '<p class="bday-empty">Nenhum aniversariante cadastrado.</p>';
+        return;
+      }
+      const sorted = [...birthdays].sort((a, b) =>
+        a.month - b.month || a.day - b.day || a.name.localeCompare(b.name, "pt-BR"));
+      listEl.innerHTML = sorted.map(m => {
+        let actions = "";
+        if (birthdaysConfigured && m.id) {
+          actions = confirmingId === m.id
+            ? `<button class="btn small danger" type="button" data-bday-action="confirm-delete" data-id="${m.id}">Excluir mesmo</button>
+               <button class="btn small ghost" type="button" data-bday-action="cancel-delete" data-id="${m.id}">Cancelar</button>`
+            : `<button class="btn small ghost" type="button" data-bday-action="edit" data-id="${m.id}">Editar</button>
+               <button class="btn small danger" type="button" data-bday-action="delete" data-id="${m.id}">Excluir</button>`;
+        }
+        return `
+        <div class="bday-admin-row">
+          <div class="info"><h3>${escapeHtml(m.name)}</h3><p>${m.day} de ${monthNames[m.month - 1]}</p></div>
+          <div class="bday-admin-actions">${actions}</div>
+        </div>`;
+      }).join("");
+      if (bdayBusy) listEl.querySelectorAll("button").forEach(b => { b.disabled = true; });
+    }
+    function resetBdayForm() {
+      editingId = null;
+      $("bday-name").value = "";
+      $("bday-day").value = "";
+      bdayMonthSelect.value = String(today.getMonth() + 1);
+      $("bday-error").classList.remove("show");
+      $("bday-save").textContent = "Adicionar";
+      $("bday-cancel").hidden = true;
+    }
+    function setBdayBusy(busy) {
+      bdayBusy = busy;
+      ["bday-name", "bday-day", "bday-month", "bday-cancel"].forEach(id => { $(id).disabled = busy; });
+      document.querySelectorAll("#bday-admin-list button").forEach(b => { b.disabled = busy; });
+    }
+    function loadBirthdays() {
+      const controller = ("AbortController" in window) ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 10000) : null;
+      return fetch(PERDAS.supabaseUrl + "/rest/v1/gpp39_birthdays?select=id,name,month,day&order=month.asc,day.asc",
+        { headers: { apikey: PERDAS.publishableKey, Authorization: "Bearer " + PERDAS.publishableKey },
+          signal: controller ? controller.signal : undefined })
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(rows => {
+          birthdays = rows.map(r => ({ id: r.id, name: String(r.name),
+                                        month: Number(r.month), day: Number(r.day) }));
+          birthdaysConfigured = true;
+        })
+        .catch(() => {
+          birthdaysConfigured = false;
+          if (!birthdaysLoaded) birthdays = FALLBACK_BIRTHDAYS;
+        })
+        .finally(() => {
+          if (timer) clearTimeout(timer);
+          birthdaysLoaded = true;
+          renderBirthdays();
+          renderBdayAdmin();
+        });
+    }
+    renderBdaySkeleton();
+    loadBirthdays();
+
+    async function bdayRequest(method, query, body) {
+      const token = await validToken().catch(() => null);
+      if (!token || !await checkAdmin(token).catch(() => false)) {
+        setSession(null); showPanel(false);
+        throw new Error("Sessão expirada. Entre de novo.");
+      }
+      const r = await fetch(PERDAS.supabaseUrl + "/rest/v1/gpp39_birthdays" + query, {
+        method: method,
+        headers: Object.assign(authHeaders(token), { Prefer: "return=representation" }),
+        body: body ? JSON.stringify(body) : undefined
+      });
+      if (!r.ok) {
+        if (r.status === 404) throw new Error("Falta executar o SQL de configuração dos aniversariantes no Supabase.");
+        throw new Error("Não foi possível salvar. Tente de novo.");
+      }
+      const rows = await r.json().catch(() => []);
+      return Array.isArray(rows) ? rows[0] : rows;
+    }
+    $("bday-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (bdayBusy) return;
+      const errorEl = $("bday-error");
+      errorEl.classList.remove("show");
+      const name = $("bday-name").value.trim().replace(/\s+/g, " ");
+      const day = Number($("bday-day").value);
+      const month = Number(bdayMonthSelect.value);
+      const maxDay = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+      if (!name || !Number.isInteger(day) || day < 1 || day > maxDay) {
+        errorEl.textContent = "Confira o nome e o dia: " + monthNames[month - 1].toLowerCase()
+          + " vai até o dia " + maxDay + ".";
+        errorEl.classList.add("show");
+        return;
+      }
+      const duplicate = birthdays.some(m => m.id !== editingId
+        && m.name.toLowerCase() === name.toLowerCase() && m.day === day && m.month === month);
+      if (duplicate) {
+        errorEl.textContent = name + " já está na lista nessa data.";
+        errorEl.classList.add("show");
+        return;
+      }
+      const btn = $("bday-save");
+      const wasEditing = Boolean(editingId);
+      setBdayBusy(true);
+      setLoading(btn, true, "Salvando");
+      try {
+        const saved = wasEditing
+          ? await bdayRequest("PATCH", "?id=eq." + encodeURIComponent(editingId),
+                              { name: name, day: day, month: month, updated_at: new Date().toISOString() })
+          : await bdayRequest("POST", "", { name: name, day: day, month: month });
+        const row = { id: saved && saved.id ? saved.id : editingId,
+                      name: name, day: day, month: month };
+        if (wasEditing) birthdays = birthdays.map(m => m.id === row.id ? row : m);
+        else birthdays = [...birthdays, row];
+        confirmingId = null;
+        resetBdayForm();
+        renderBirthdays();
+        renderBdayAdmin();
+        toast(wasEditing ? "Aniversariante atualizado." : "Aniversariante adicionado.");
+      } catch (err) {
+        errorEl.textContent = err.message || "Não foi possível salvar. Tente de novo.";
+        errorEl.classList.add("show");
+      } finally {
+        setLoading(btn, false);
+        setBdayBusy(false);
+        btn.textContent = editingId ? "Salvar" : "Adicionar";
+        $("bday-cancel").hidden = !editingId;
+      }
+    });
+    $("bday-cancel").addEventListener("click", () => { resetBdayForm(); $("bday-name").focus(); });
+    $("bday-retry").addEventListener("click", async e => {
+      const btn = e.currentTarget;
+      setLoading(btn, true, "Buscando");
+      try { await loadBirthdays(); } finally { setLoading(btn, false); }
+    });
+    $("bday-admin-list").addEventListener("click", async e => {
+      const btn = e.target.closest("[data-bday-action]");
+      if (!btn || bdayBusy) return;
+      const id = btn.dataset.id;
+      const member = birthdays.find(m => m.id === id);
+      if (!member) return;
+      const action = btn.dataset.bdayAction;
+      if (action === "edit") {
+        editingId = id;
+        confirmingId = null;
+        $("bday-name").value = member.name;
+        $("bday-day").value = member.day;
+        bdayMonthSelect.value = String(member.month);
+        $("bday-error").classList.remove("show");
+        $("bday-save").textContent = "Salvar";
+        $("bday-cancel").hidden = false;
+        renderBdayAdmin();
+        $("bday-form").scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => $("bday-name").focus(), 80);
+        return;
+      }
+      if (action === "delete") { confirmingId = id; renderBdayAdmin(); return; }
+      if (action === "cancel-delete") { confirmingId = null; renderBdayAdmin(); return; }
+      if (action === "confirm-delete") {
+        const errorEl = $("bday-error");
+        errorEl.classList.remove("show");
+        setBdayBusy(true);
+        setLoading(btn, true, "Excluindo");
+        try {
+          await bdayRequest("DELETE", "?id=eq." + encodeURIComponent(id));
+          birthdays = birthdays.filter(m => m.id !== id);
+          confirmingId = null;
+          if (editingId === id) resetBdayForm();
+          renderBirthdays();
+          renderBdayAdmin();
+          toast("Aniversariante excluído.");
+        } catch (err) {
+          errorEl.textContent = err.message || "Não foi possível excluir. Tente de novo.";
+          errorEl.classList.add("show");
+        } finally {
+          setLoading(btn, false);
+          setBdayBusy(false);
+          renderBdayAdmin();
+        }
+      }
+    });
+
+
     /* ---------- sessao do admin ---------- */
     const SESSION_KEY = "gpp39-admin-session";
     function getSession() {
@@ -715,24 +1041,34 @@
       const rows = await r.json();
       return rows.length > 0 && rows[0].role === "admin";
     }
+    let adminTarget = null; // "birthdays" quando abre pelo lapis da secao
     function showPanel(show) {
       loginForm.hidden = show;
       panel.hidden = !show;
-      if (show) syncPanelPreviews();
+      if (show) {
+        syncPanelPreviews();
+        renderBdayAdmin();
+        if (adminTarget === "birthdays") {
+          setTimeout(() => $("bday-admin-head").scrollIntoView({ block: "start" }), 60);
+        }
+      }
     }
 
-    async function openAdmin() {
+    async function openAdmin(target) {
+      adminTarget = target || null;
       overlay.classList.add("open");
       loginError.classList.remove("show");
       uploadError.classList.remove("show");
+      $("bday-error").classList.remove("show");
       const token = await validToken().catch(() => null);
       if (token && await checkAdmin(token).catch(() => false)) { showPanel(true); return; }
       if (token) setSession(null);
       showPanel(false);
       setTimeout(() => $("admin-email").focus(), 60);
     }
-    function closeAdmin() { overlay.classList.remove("open"); }
-    $("admin-open").addEventListener("click", openAdmin);
+    function closeAdmin() { overlay.classList.remove("open"); adminTarget = null; }
+    $("admin-open").addEventListener("click", () => openAdmin());
+    $("bday-edit-open").addEventListener("click", () => openAdmin("birthdays"));
     $("admin-close").addEventListener("click", closeAdmin);
     overlay.addEventListener("click", e => { if (e.target === overlay) closeAdmin(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeAdmin(); });
@@ -772,6 +1108,8 @@
           { method: "POST", headers: authHeaders(token) }).catch(() => {});
       } finally {
         setSession(null);
+        confirmingId = null;
+        resetBdayForm();
         setLoading(btn, false);
         showPanel(false);
       }
