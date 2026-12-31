@@ -749,13 +749,10 @@
       return (occurrence.getFullYear() * 12 + occurrence.getMonth())
            - (today.getFullYear() * 12 + today.getMonth());
     }
-    function passedThisYear(m) {
-      return new Date(today.getFullYear(), m.month - 1, m.day) < today;
-    }
     function bdayPill(m) {
-      // Aniversario deste mes que ja passou fica sem badge (era o
-      // "Em 359 dias" de quem fez aniversario dias antes, no mesmo mes).
-      if (passedThisYear(m) && m.month === today.getMonth() + 1) return "";
+      // O badge segue a proxima ocorrencia: aniversario deste mes que ja
+      // passou volta so no ano que vem, entao o badge e o mes (ex.: Dez),
+      // sem contagem de dias.
       if (m.days === 0) return '<span class="pill soon">Hoje!</span>';
       if (m.days === 1) return '<span class="pill soon">Amanhã</span>';
       const diff = monthDiff(m.occurrence);
